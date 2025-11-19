@@ -1,0 +1,23 @@
+<div class="app-root">
+  {{#if this.currentMood}}
+    <SessionScreen
+      @mood={{this.currentMood}}
+      @onExit={{this.exitSession}}
+    />
+  {{else}}
+    <div class="idle-screen">
+      <h1 class="title">sound mood board</h1>
+      <p class="subtitle">Pick a mood to start your session</p>
+
+      <div class="mood-grid">
+        {{#each this.moods as |mood|}}
+          <MoodCard
+            @mood={{mood}}
+            @onSelect={{this.startSession}}
+          />
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+</div>
+

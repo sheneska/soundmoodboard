@@ -1,0 +1,30 @@
+<div class="session-screen" style={{this.backgroundStyle}}>
+
+  {{!-- Fullscreen mood video --}}
+  <video
+    class="session-video"
+    autoplay
+    loop
+    muted={{false}}
+    playsinline
+  >
+    <source src={{this.videoSrc}} type="video/mp4">
+  </video>
+
+  <div class="session-header">
+    <button class="back-btn" {{on "click" this.handleExit}}>← Back</button>
+  </div>
+
+  <h2 class="session-title">{{@mood.label}} Session</h2>
+
+  <div class="session-visual">
+    <div class="glow-orb"></div>
+  </div>
+
+  <div class="session-controls">
+    <button class="play-pause-btn" {{on "click" this.toggleAudio}}>
+      {{if this.audioOn "Mute" "Unmute"}}
+    </button>
+  </div>
+
+</div>

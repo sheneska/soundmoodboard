@@ -1,1 +1,173 @@
 /* Ember supports plain CSS out of the box. More info: https://cli.emberjs.com/release/advanced-use/stylesheets/ */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---- BODY ---- */
+body {
+  margin: 0;
+  background: #d1fae5;              /* Entire app background */
+  color: #0f172a;                   /* Default text color */
+}
+
+.app-root {
+  min-height: 100vh;
+}
+
+/* ===========================================
+   IDLE (MOOD SELECTION) SCREEN
+   =========================================== */
+.idle-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+
+  /* light gradient */
+  background: radial-gradient(circle at top, #ecfdf5, #d1fae5);
+}
+
+.title {
+  font-size: 2.2rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---- MOOD BUTTON ---- */
+.mood-card {
+  border: none;
+  border-radius: 1.5rem;
+  padding: 1.4rem 1rem;
+
+  /* text color on mood button */
+  color: #111827;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  /* softer glow */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mood-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.mood-label {
+  font-size: 1.05rem;
+}
+
+/* ===========================================
+   SESSION SCREEN
+   =========================================== */
+.session-screen {
+  min-height: 100vh;
+  background: transparent;   /* video visible */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1.25rem 2rem;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ---- VIDEO BACKGROUND ---- */
+.session-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;     /* video sits behind UI */
+  opacity: 0.9;   /* soften if needed */
+}
+
+/* UI elements must be ON TOP of the video */
+.session-header,
+.session-title,
+.session-visual,
+.session-controls {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- SESSION HEADER ---- */
+.session-header {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.back-btn {
+  border: none;
+  background: rgba(15, 23, 42, 0.8);
+  color: #e5e7eb;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ---- TITLE ---- */
+.session-title {
+  margin-top: 2.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ---- CONTROLS ---- */
+.session-controls {
+  margin-bottom: 2rem;
+}
+
+/* ---- PLAY/PAUSE BUTTON ---- */
+.play-pause-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+}
+
+.session-hint {
+  margin-top: 0.8rem;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
